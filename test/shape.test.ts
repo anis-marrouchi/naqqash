@@ -116,3 +116,54 @@ describe('shapeArabicVisual', () => {
     expect(result).toContain('hello');
   });
 });
+
+describe('join-causing characters', () => {
+  it('joins through a ZWJ', () => {
+    // Beh + ZWJ + Beh = initial, joiner, final
+    const result = shapeArabic('\u0628\u200D\u0628');
+    expect(result.map((r) => r.shaped)).toEqual([0xFE91, 0x200D, 0xFE90]);
+  });
+
+  it('keeps a trailing ZWJ from isolating the letter before it', () => {
+    const result = shapeArabic('\u0628\u200D');
+    expect(result.map((r) => r.shaped)).toEqual([0xFE91, 0x200D]);
+  });
+
+  it('keeps a leading ZWJ from isolating the letter after it', () => {
+    const result = shapeArabic('\u200D\u0628');
+    expect(result.map((r) => r.shaped)).toEqual([0x200D, 0xFE90]);
+  });
+
+  it('joins through a ZWJ between two meems', () => {
+    const result = shapeArabic('\u0645\u200D\u0645');
+    expect(result.map((r) => r.shaped)).toEqual([0xFEE3, 0x200D, 0xFEE2]);
+  });
+});
+
+describe('Persian letters', () => {
+  it('gives tcheh its final form after a joining letter', () => {
+    // Beh + Tcheh = initial Beh + final Tcheh
+    const result = shapeArabic('\u0628\u0686');
+    expect(result.map((r) => r.shaped)).toEqual([0xFE91, 0xFB7B]);
+  });
+
+  it('shapes two Persian letters against each other', () => {
+    // Peh + Tcheh = initial Peh + final Tcheh
+    const result = shapeArabic('\u067E\u0686');
+    expect(result.map((r) => r.shaped)).toEqual([0xFB58, 0xFB7B]);
+  });
+
+  it('shapes the word کتاب', () => {
+    const result = shapeArabic('\u06A9\u062A\u0627\u0628');
+    expect(result.map((r) => r.shaped)).toEqual([0xFB90, 0xFE98, 0xFE8E, 0xFE8F]);
+  });
+
+  it('shapes jeh, gaf, farsi yeh and alef wasla', () => {
+    expect(shapeArabic('\u0628\u0698').map((r) => r.shaped)).toEqual([0xFE91, 0xFB8B]);
+    expect(shapeArabic('\u0698\u0628').map((r) => r.shaped)).toEqual([0xFB8A, 0xFE8F]);
+    expect(shapeArabic('\u0628\u06AF').map((r) => r.shaped)).toEqual([0xFE91, 0xFB93]);
+    expect(shapeArabic('\u0628\u06CC').map((r) => r.shaped)).toEqual([0xFE91, 0xFBFD]);
+    expect(shapeArabic('\u0628\u0671').map((r) => r.shaped)).toEqual([0xFE91, 0xFB51]);
+    expect(shapeArabic('\u0671').map((r) => r.shaped)).toEqual([0xFB50]);
+  });
+});

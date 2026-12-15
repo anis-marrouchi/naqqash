@@ -59,6 +59,7 @@ export const JOINING_TYPE: Record<number, JoiningType> = {
   0x0639: JoiningType.Dual,      // Ain
   0x063A: JoiningType.Dual,      // Ghain
   0x0640: JoiningType.Dual,      // Tatweel (Kashida)
+  0x200D: JoiningType.Dual,      // Zero Width Joiner (joining type C in Unicode; join-causing, see PRESENTATION_FORMS)
   0x0641: JoiningType.Dual,      // Feh
   0x0642: JoiningType.Dual,      // Qaf
   0x0643: JoiningType.Dual,      // Kaf
@@ -159,6 +160,26 @@ export const PRESENTATION_FORMS: Record<number, [number, number, number, number]
   0x064A: [0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4],
   // Tatweel — passes through as-is (already joining)
   0x0640: [0x0640, 0x0640, 0x0640, 0x0640],
+  // Zero Width Joiner — joins on both sides and is emitted as-is.
+  // Unicode gives it joining type C (join-causing), which this table has no
+  // separate type for; a dual-joining entry with identity forms behaves the
+  // same way, because C and D differ only in whether the character itself
+  // takes a form.
+  0x200D: [0x200D, 0x200D, 0x200D, 0x200D],
+  // Alef Wasla
+  0x0671: [0xFB50, 0xFB51, 0xFB50, 0xFB51],
+  // Peh (Farsi)
+  0x067E: [0xFB56, 0xFB57, 0xFB58, 0xFB59],
+  // Tcheh (Farsi)
+  0x0686: [0xFB7A, 0xFB7B, 0xFB7C, 0xFB7D],
+  // Jeh (Farsi)
+  0x0698: [0xFB8A, 0xFB8B, 0xFB8A, 0xFB8B],
+  // Keheh (Farsi)
+  0x06A9: [0xFB8E, 0xFB8F, 0xFB90, 0xFB91],
+  // Gaf (Farsi)
+  0x06AF: [0xFB92, 0xFB93, 0xFB94, 0xFB95],
+  // Farsi Yeh
+  0x06CC: [0xFBFC, 0xFBFD, 0xFBFE, 0xFBFF],
 };
 
 /**
